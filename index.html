@@ -1,0 +1,2525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CIG NETWORK – Hospital Portal (Bootstrap 5)</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ==================== AUTH VIEW ==================== -->
+
+    <!-- ==================== PORTAL VIEW ==================== -->
+    <div
+      class="portal-shell"
+      style="
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #f4f7ff 55%,
+          #ffffff 100%
+        );
+        margin-top: 40px;
+      "
+    >
+      <!-- Portal Header -->
+      <div class="portal-header">
+        <div class="container-custom py-3">
+          <div
+            class="d-flex align-items-center justify-content-between flex-wrap gap-3"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <div class="brand-mark" style="width: 44px; height: 44px">
+                <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                  <path
+                    d="M19 10l8 3 7-2 6 5 2 8-4 6 2 6-5 7-8 2-6-3-5-8 2-8-2-8 3-8z"
+                    fill="rgba(255,255,255,.92)"
+                  />
+                  <path
+                    d="M20 11l7 3 7-2 5 4 2 7-4 6 2 6-4 6-7 2-6-3-4-7 2-8-2-8 2-8z"
+                    fill="rgba(255,255,255,.55)"
+                  />
+                </svg>
+              </div>
+              <div class="brand-text">
+                <div class="title">CIG NETWORK</div>
+                <div class="sub">Hospital Portal</div>
+              </div>
+            </div>
+            <div class="text-end">
+              <div class="fw-bolder">City Hospital</div>
+              <div class="small text-muted fw-bold">HID: HID123456</div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button class="btn-custom">Save</button>
+              <button class="btn-primary-custom">Save & Continue</button>
+              <button class="btn-custom">Back</button>
+              <button class="btn-custom">Logout</button>
+            </div>
+          </div>
+
+          <!-- Progress and Steps -->
+          <div class="mt-3">
+            <div
+              class="d-flex align-items-center justify-content-between gap-3 flex-wrap mb-2"
+            >
+              <div class="badge-custom">
+                Application Status: <span>20%</span>
+              </div>
+              <div
+                class="badge-custom"
+                style="background: rgba(16, 185, 129, 0.08); color: #065f46"
+              >
+                Assistance: 7037897605 (Suresh Mehto)
+              </div>
+            </div>
+            <div class="progress-custom mb-3">
+              <div class="progress-bar-custom" style="width: 20%"></div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="step-item" onclick="showStage(1)"
+                >1) Hospital Information</span
+              >
+              <span class="step-item active" onclick="showStage(2)"
+                >2) Staff & Infrastructure</span
+              >
+              <span class="step-item" onclick="showStage(3)"
+                >3) Upload Documents</span
+              >
+              <span class="step-item" onclick="showStage(4)"
+                >4) Network Details</span
+              >
+              <span class="step-item" onclick="showStage(5)">5) Agreement</span>
+              <span class="step-item" onclick="showStage(6)">6) Billing</span>
+              <span class="step-item" onclick="showStage(7)">7) Final</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Stage Content -->
+      <div class="container-custom py-4">
+        <div class="custom-card p-4">
+          <h2 class="fs-4 fw-bold" id="stageTitle">
+            Stage 2: Hospital Staff & Infrastructure
+          </h2>
+          <!-- Stage 1 Form (hidden) -->
+          <div id="stage1Form" style="display: none">
+            <!-- Row 1: Hospital Name & Address -->
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Hospital Name <span class="required-star">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control is-invalid"
+                  value=""
+                  required
+                />
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Hospital Complete Address
+                  <span class="required-star">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control is-invalid"
+                  value=""
+                  required
+                />
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+            </div>
+
+            <!-- Row 2: Pin Code & State -->
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label">Pin Code</label>
+                <input
+                  type="text"
+                  class="form-control is-invalid"
+                  value=""
+                  required
+                />
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">State</label>
+                <select class="form-select is-invalid" required>
+                  <option value="">Select state</option>
+                  <option>Maharashtra</option>
+                  <option>Delhi</option>
+                  <option>Karnataka</option>
+                  <option>Tamil Nadu</option>
+                  <option>Gujarat</option>
+                </select>
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+            </div>
+
+            <!-- Row 3: Contact Number & Alternate Contact -->
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Contact Number <span class="required-star">*</span></label
+                >
+                <input
+                  type="tel"
+                  class="form-control is-invalid"
+                  value=""
+                  required
+                />
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Alternate Contact Number</label>
+                <input type="tel" class="form-control" value="" />
+              </div>
+            </div>
+
+            <!-- Row 4: Hospital Email & Alternate Email -->
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label">Hospital Email Id</label>
+                <input
+                  type="email"
+                  class="form-control is-invalid"
+                  value=""
+                  required
+                />
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Alternate Email ID</label>
+                <input type="email" class="form-control" value="" />
+              </div>
+            </div>
+
+            <!-- Row 5: Rohini ID & Registration Number -->
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Rohini ID (Enter 00 if not available)</label
+                >
+                <input type="text" class="form-control" value="00" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Hospital Registration Number</label>
+                <input
+                  type="text"
+                  class="form-control is-invalid"
+                  value=""
+                  required
+                />
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+            </div>
+
+            <!-- Row 6: Registration Authority & Expiry Date -->
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label">Registration Authority Name</label>
+                <input
+                  type="text"
+                  class="form-control is-invalid"
+                  value=""
+                  required
+                />
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Registration Expiry Date</label>
+                <input
+                  type="date"
+                  class="form-control is-invalid"
+                  value=""
+                  required
+                />
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+            </div>
+
+            <!-- Row 7: Type of Incorporation & PAN Number -->
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label">Type of Incorporation</label>
+                <select class="form-select" required>
+                  <option value="">Select type</option>
+                  <option>Limited Liability Company</option>
+                  <option>Partnership</option>
+                  <option>Limited Liability Partnership</option>
+                  <option>Sole Proprietorship</option>
+                  <option>Private Limited</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">PAN Number</label>
+                <input
+                  type="text"
+                  class="form-control is-invalid"
+                  value=""
+                  required
+                />
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+            </div>
+
+            <!-- Row 8: GST Registered & GST Number -->
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label">GST Registered?</label>
+                <select
+                  class="form-select"
+                  id="gstSelect"
+                  onchange="toggleGSTField()"
+                >
+                  <option>No</option>
+                  <option>Yes</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"
+                  >GST Application Number (if Yes)</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="gstNumber"
+                  value=""
+                  disabled
+                />
+              </div>
+            </div>
+
+            <!-- Row 9: Fire Safety NOC & Fire NOC Number -->
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label">Fire Safety NOC (Yes/No)</label>
+                <select
+                  class="form-select"
+                  id="fireSelect"
+                  onchange="toggleFireField()"
+                >
+                  <option>No</option>
+                  <option>Yes</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Fire NOC Application Number (if Yes)</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="fireNumber"
+                  value=""
+                  disabled
+                />
+              </div>
+            </div>
+
+            <!-- Row 10: Bio-Medical Waste Management -->
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label">Bio-Medical Waste Management</label>
+                <select class="form-select">
+                  <option>No</option>
+                  <option>Yes</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">In House Lab</label>
+                <select class="form-select">
+                  <option>No</option>
+                  <option>Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Row 11: In House Pharmacy & Hospital Speciality -->
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label">In House Pharmacy</label>
+                <select class="form-select">
+                  <option>No</option>
+                  <option>Yes</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Hospital Speciality</label>
+                <select
+                  class="form-select"
+                  id="specialitySelect"
+                  onchange="toggleSpecialityField()"
+                >
+                  <option>Multi-Speciality Hospital</option>
+                  <option>Single-Speciality Hospital</option>
+                  <option>Specialized Centers</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Specialization extra field (shown only when Specialized Centers selected) -->
+            <div class="row g-3 mt-2" id="specExtraWrap" style="display: none">
+              <div class="col-md-12">
+                <label class="form-label">Enter Specialization</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g., Cardiology, Oncology"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 2 Form with dynamic doctor fields -->
+          <div id="stage2Form">
+            <!-- Row 1: Total Beds & Total Doctors -->
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Total Beds <span class="required-star">*</span></label
+                >
+                <input
+                  type="number"
+                  class="form-control"
+                  id="totalBeds"
+                  value="34"
+                  min="0"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Total Doctors <span class="required-star">*</span></label
+                >
+                <input
+                  type="number"
+                  class="form-control"
+                  id="totalDoctors"
+                  value="2"
+                  min="0"
+                  onchange="updateDoctorFields()"
+                  required
+                />
+              </div>
+            </div>
+
+            <hr />
+
+            <!-- Dynamic Doctor Fields Container -->
+            <div id="doctorsContainer"></div>
+
+            <!-- Row 2: Total Hospital Staff & Total ICU -->
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label">Total Hospital Staff</label>
+                <input type="number" class="form-control" value="34" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Total ICU</label>
+                <input type="number" class="form-control" value="4" required />
+              </div>
+            </div>
+
+            <hr />
+
+            <!-- Row 3: OT Availability & Ambulance -->
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">OT Availability (Yes/No)</label>
+                <select class="form-select">
+                  <option>No</option>
+                  <option selected>Yes</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Ambulance (Yes/No)</label>
+                <select class="form-select">
+                  <option>No</option>
+                  <option selected>Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Error message example -->
+            <div class="mt-4">
+              <div class="msg-bad msg">
+                Please fill all mandatory details before saving/continuing.
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 3 Form (hidden) -->
+          <div id="stage3Form" style="display: none">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Hospital Registration Certificate
+                  <span class="required-star">*</span></label
+                >
+                <input type="file" class="form-control is-invalid" />
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Cancelled Cheque <span class="required-star">*</span></label
+                >
+                <input type="file" class="form-control is-invalid" />
+                <div class="invalid-feedback">This field is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Geo Tag Photo (Front Desk) (Max 2MB)</label
+                >
+                <input type="file" class="form-control" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Geo Tag Photo (Outside Building) (Max 2MB)</label
+                >
+                <input type="file" class="form-control" />
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex flex-column alighn-items-start">
+                  <label class="form-label"
+                    >NEFT Form (Download + Upload filled form)</label
+                  >
+                  <button class="btn-custom mb-2" style="width: fit-content">
+                    Download NEFT Form (PDF)
+                  </button>
+                  <input type="file" class="form-control w-auto" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Hospital Tariff (Max 2MB) </label>
+                <input type="file" class="form-control" />
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Hospital PAN Card (Max 2MB) </label>
+                <input type="file" class="form-control" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 4 Form (UPDATED with enhanced selectors) -->
+          <div id="stage4Form" style="display: none">
+            <p>
+              Select insurance and TPA partners (tick mark) and submit your
+              application.
+            </p>
+            <div class="mb-4">
+              <label class="form-label"
+                >Select Your Current Panelled Insurance Company
+                (Multiple)</label
+              >
+              <div class="s4SelectBox" id="s4CurrentBox">
+                <button class="s4SelectBtn" id="s4CurrentBtn" type="button">
+                  <span id="s4CurrentBtnText">Click to show list</span>
+                  <small>select one by one</small>
+                </button>
+                <div class="s4Drop" id="s4CurrentDrop">
+                  <div class="s4Search">
+                    <input
+                      id="s4CurrentSearch"
+                      placeholder="Search insurance company..."
+                      autocomplete="off"
+                    />
+                  </div>
+                  <div class="s4List" id="s4CurrentList"></div>
+                </div>
+              </div>
+              <input id="s4_current_panelled" type="hidden" value="[]" />
+              <div class="s4Tags" id="s4CurrentTags"></div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label"
+                >Insurance Company You Want to Partner With</label
+              >
+              <div class="s4CheckGrid" id="s4PartnerInsurance"></div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label"
+                >Select TPA You Want to Partner With</label
+              >
+              <div class="s4CheckGrid" id="s4PartnerTPA"></div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label"
+                >Number of Insurance companies your hospital is blacklisted
+                with</label
+              >
+              <input
+                type="number"
+                class="form-control w-full"
+                id="s4_bl_count"
+                min="0"
+                value="0"
+                style="max-width: 200px"
+              />
+              <div id="blWrap" style="margin-top: 10px"></div>
+            </div>
+
+            <button class="btn-primary-custom mt-3" id="btnSubmit">
+              Submit Application
+            </button>
+            <div id="portalMsg" class="mt-3"></div>
+          </div>
+
+          <!-- Stage 5 Form (Agreement Signing) -->
+          <div id="stage5Form" style="display: none">
+            <div
+              class="border rounded-4 p-4"
+              style="border: 1px solid var(--line); border-radius: 18px"
+            >
+              <h5
+                class="fw-bold"
+                style="color: #0b1f4b; font-size: 18px; margin-bottom: 0"
+              >
+                COMPREHENSIVE COMMERCIAL PROCESSING AND TIE-UP AGREEMENT
+              </h5>
+              <p
+                class="sub"
+                style="color: var(--muted); font-weight: 800; font-size: 13px"
+              >
+                Scroll and read the agreement carefully. You must accept both
+                statements to continue.
+              </p>
+
+              <!-- Agreement Text Box -->
+              <div
+                style="
+                  border: 1px solid var(--line);
+                  border-radius: 14px;
+                  padding: 16px;
+                  max-height: 400px;
+                  overflow: auto;
+                  background: #fff;
+                  font-size: 14px;
+                  line-height: 1.6;
+                  color: #12223f;
+                "
+              >
+                <p class="fw-bold">
+                  COMPREHENSIVE COMMERCIAL PROCESSING AND TIE-UP AGREEMENT
+                </p>
+                <p class="fw-bold">
+                  WITH INTEGRATED VERIFICATION, INVESTIGATION, AND FORFEITURE
+                  PROVISIONS
+                </p>
+                <p class="">
+                  Pursuant to Commercial Transaction Regulations and Data
+                  Processing Protocols
+                </p>
+                <p class="fw-bold">PARTIES TO THE AGREEMENT</p>
+                <p class="">
+                  This Comprehensive Commercial Processing and Tie-Up Agreement
+                  (hereinafter referred to as the "Agreement," "Instrument,"
+                  "Covenant," or "Commercial Understanding") is entered into,
+                  executed, and constituted as of this ___ day of ___, 20__ (the
+                  "Effective Date of Execution" or "Commencement Date"), by and
+                  between:
+                </p>
+                <p class="">
+                  <span class="fw-bold">FIRST PARTY:</span> CIG NETWORK
+                  (hereinafter referred to as "CIG," "The Network," "The
+                  Processing Entity," "The Investigatory Authority," "The Data
+                  Controller," "The Service Provider," or "The First Party"), a
+                  duly constituted commercial entity operating under applicable
+                  jurisdictional regulations and possessed of full legal
+                  capacity to enter into binding commercial arrangements;
+                </p>
+                <p class=""><span class="fw-bold">AND</span></p>
+                <p class="">
+                  <span class="fw-bold">SECOND PARTY:</span> ______ (hereinafter
+                  referred to as "The Selected," "The Selected Entity," "The
+                  Selected Party," "The Applicant," "The Tie-Up Candidate," "The
+                  Subject Party," "The Data Recipient," or "The Second Party"),
+                  being an entity or individual possessed of requisite legal
+                  standing and capacity to execute binding commercial
+                  instruments and to assume the obligations, responsibilities,
+                  duties, liabilities, and undertakings enumerated hereinafter.
+                </p>
+                <p class="">
+                  WHEREAS, the First Party is engaged in the business of
+                  facilitating, processing, coordinating, and effectuating
+                  commercial tie-up arrangements, networking services,
+                  investigatory protocols, data verification procedures, and
+                  related commercial undertakings; and
+                </p>
+                <p class="">
+                  WHEREAS, the Second Party has submitted, tendered, or
+                  otherwise provided an application, proposal, or expression of
+                  interest (the "Application" or "Submission") seeking to be
+                  considered, evaluated, assessed, and potentially selected for
+                  a commercial tie-up arrangement within the operational
+                  framework, business ecosystem, and commercial network of the
+                  First Party; and
+                </p>
+                <p class="">
+                  WHEREAS, the First Party, in the exercise of its commercial
+                  discretion, professional judgment, and operational authority,
+                  has provisionally selected, conditionally approved, or
+                  otherwise designated the Second Party for participation in the
+                  aforementioned tie-up arrangement, subject to the terms,
+                  conditions, provisions, covenants, representations,
+                  warranties, and obligations hereinafter delineated; and
+                </p>
+                <p class="">
+                  WHEREAS, both Parties acknowledge, recognize, understand, and
+                  expressly agree that the effectuation, implementation, and
+                  continuation of the contemplated tie-up arrangement is
+                  contingent upon, subject to, and conditional upon the full and
+                  complete compliance with, adherence to, and satisfaction of
+                  the multifarious terms, provisions, obligations, requirements,
+                  and conditions articulated herein.
+                </p>
+                <p class="">
+                  NOW, THEREFORE, in consideration of the mutual covenants,
+                  promises, representations, warranties, undertakings, and
+                  agreements hereinafter set forth, and for other good and
+                  valuable consideration, the receipt, adequacy, and sufficiency
+                  of which are hereby acknowledged, affirmed, and confirmed by
+                  both Parties, the Parties hereto, intending to be legally
+                  bound, hereby covenant, agree, and contractually obligate
+                  themselves as follows:
+                </p>
+                <p class="fw-bold">ARTICLE I: DEFINITIONS AND INTERPRETATION</p>
+                <p class="">
+                  1. DEFINITIONAL PROVISIONS. For the purposes of this
+                  Agreement, and unless the context otherwise expressly
+                  requires, necessitates, or mandates a contrary interpretation,
+                  the following terms, phrases, expressions, and nomenclature
+                  shall bear the meanings, significations, and interpretations
+                  ascribed hereto:
+                </p>
+                <p class="">
+                  (a) "Processing" shall mean and include, without limitation,
+                  the comprehensive suite of services, activities, undertakings,
+                  and operations performed, executed, or facilitated by the
+                  First Party in connection with the evaluation, verification,
+                  investigation, coordination, and implementation of the tie-up
+                  arrangement, including but not limited to administrative
+                  processing, documentation review, due diligence, background
+                  verification, data compilation, information dissemination, and
+                  all related activities.
+                </p>
+                <p class="">
+                  (b) "Tie-Up" or "Tie-Up Arrangement" shall signify, denote,
+                  and encompass the commercial relationship, business
+                  association, collaborative arrangement, or partnership
+                  facilitated by the First Party between the Second Party and
+                  such third-party entities, organizations, institutions, or
+                  individuals as may be identified, selected, or designated by
+                  the First Party in its sole and absolute discretion.
+                </p>
+                <p class="">
+                  (c) "Deep Investigation" shall refer to and comprise the
+                  exhaustive, comprehensive, thorough, and penetrating inquiry,
+                  examination, verification, authentication, validation, and
+                  scrutiny of all information, data, documentation,
+                  representations, credentials, qualifications, financial
+                  standing, background, history, and other material particulars
+                  submitted, provided, or represented by the Second Party, which
+                  investigation may include, without limitation, documentary
+                  verification, third-party inquiries, database searches,
+                  cross-referencing, fact-checking, and such other investigatory
+                  methodologies as the First Party may deem appropriate,
+                  necessary, or advisable.
+                </p>
+                <p class="">
+                  (d) "Fraud" or "Fraudulent Information" shall encompass and
+                  include, without limitation, any false, misleading, deceptive,
+                  erroneous, fabricated, forged, counterfeit, incomplete,
+                  inaccurate, or materially misrepresented information, data,
+                  documentation, credentials, qualifications, representations,
+                  statements, or particulars provided, submitted, or furnished
+                  by the Second Party, whether such falsity, misrepresentation,
+                  or inaccuracy be intentional, negligent, reckless, or
+                  otherwise.
+                </p>
+                <p class="">
+                  (e) "Application Validity Period" shall designate the temporal
+                  duration of five (5) calendar years commencing from the
+                  Effective Date of Execution, during which period the
+                  Application shall remain operative, enforceable, and binding,
+                  and throughout which the obligations, covenants, and
+                  undertakings of the Parties shall continue in full force and
+                  effect.
+                </p>
+                <p class="fw-bold">
+                  ARTICLE II: SCOPE OF PROCESSING SERVICES AND TIME FRAME
+                </p>
+                <p class="">
+                  2. PROCESSING COMMITMENT. The First Party hereby undertakes,
+                  covenants, and agrees to perform, execute, and deliver the
+                  Processing services in relation to the Second Party's
+                  Application for the contemplated Tie-Up Arrangement, subject
+                  to and in accordance with the terms, conditions, limitations,
+                  qualifications, and provisos enumerated, delineated, and set
+                  forth throughout this Agreement.
+                </p>
+                <p class="">
+                  3. UPCOMING TIME FRAME. The Tie-Up Arrangement, subject to
+                  successful completion of Processing, satisfaction of all
+                  conditions precedent, and compliance with all terms hereof,
+                  shall be effectuated, implemented, and operationalized within
+                  such time frame as the First Party shall determine in its
+                  reasonable commercial judgment (the "Implementation Time
+                  Frame" or "Upcoming Time Frame"), which determination shall be
+                  communicated to the Second Party through such means and at
+                  such time as the First Party deems appropriate.
+                </p>
+                <p class="">
+                  4. TEMPORAL VALIDITY. Notwithstanding any other provision
+                  hereof, this Agreement, together with all associated rights,
+                  obligations, data repositories, and undertakings, shall remain
+                  valid, operative, binding, and enforceable for a period of
+                  five (5) calendar years from the Effective Date of Execution
+                  (the "Validity Period"), unless earlier terminated in
+                  accordance with the termination provisions hereinafter
+                  specified.
+                </p>
+                <p class="fw-bold">
+                  ARTICLE III: INVESTIGATORY RIGHTS, VERIFICATION PROTOCOLS, AND
+                  REMEDIAL MEASURES
+                </p>
+                <p class="">
+                  5. RESERVED INVESTIGATORY AUTHORITY. The First Party hereby
+                  reserves, retains, and explicitly preserves unto itself the
+                  absolute, unfettered, comprehensive, and unrestricted right,
+                  power, authority, and discretion to conduct, initiate,
+                  perform, execute, and carry out a Deep Investigation of the
+                  Second Party.
+                </p>
+                <p class="fw-bold">
+                  ARTICLE IV: FRAUD DETECTION, FORFEITURE PROVISIONS, AND
+                  FINANCIAL CONSEQUENCES
+                </p>
+                <p class="text-danger fw-bold">
+                  [CRITICAL PROVISION - READ CAREFULLY]
+                </p>
+                <p class="">
+                  9. FRAUDULENT INFORMATION CONSEQUENCES. In the event the Deep
+                  Investigation reveals Fraudulent Information, any and all
+                  amounts paid shall be forfeited and non-refundable.
+                </p>
+                <p class="fw-bold mt-3">ACKNOWLEDGMENT AND ACCEPTANCE</p>
+                <p class="">
+                  BY EXECUTING THIS AGREEMENT, THE SECOND PARTY HEREBY
+                  ACKNOWLEDGES, CONFIRMS, AND AFFIRMS THAT it has read and
+                  understood the terms and accepts the non-refundability
+                  provisions.
+                </p>
+                <p class="mt-3">FIRST PARTY: CIG NETWORK</p>
+                <p class="">SECOND PARTY: THE SELECTED</p>
+                <p class="mt-3">[END OF AGREEMENT]</p>
+              </div>
+
+              <!-- Checkboxes -->
+              <div class="mb-3">
+                <div class="form-check mt-2">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="agreeMain"
+                    style="transform: translateY(2px)"
+                  />
+                  <label
+                    class="form-check-label"
+                    for="agreeMain"
+                    style="font-weight: 800; color: #2a3b5b"
+                  >
+                    I have read and accept the Agreement.
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="agreeDiscount"
+                    style="transform: translateY(2px)"
+                  />
+                  <label
+                    class="form-check-label"
+                    for="agreeDiscount"
+                    style="font-weight: 800; color: #2a3b5b"
+                  >
+                    I Accept
+                    <span class="fw-bold">12% Discount on all Bills</span>.
+                  </label>
+                </div>
+              </div>
+
+              <!-- Hidden message (shown only when validation fails) -->
+              <div
+                id="agreeMsg"
+                class="msg hidden"
+                style="display: none; margin-top: 10px"
+              ></div>
+
+              <!-- Submit Button -->
+              <div class="d-flex justify-content-end mt-3">
+                <button class="btn-primary-custom" id="btnAgreeSubmit">
+                  Submit & Sign
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- signature code  -->
+          <div
+            class="backdrop"
+            id="sigBackdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-hidden="true"
+            style="
+              display: none;
+              position: fixed;
+              inset: 0;
+              background: rgba(2, 6, 23, 0.55);
+              align-items: center;
+              justify-content: center;
+              z-index: 9999;
+              padding: 16px;
+            "
+          >
+            <div
+              class="modal"
+              style="
+                max-width: 760px;
+                width: min(760px, 96vw);
+                background: #fff;
+                border-radius: 18px;
+                border: 1px solid var(--line);
+                box-shadow: var(--shadow);
+                position: relative;
+                overflow: hidden;
+              "
+            >
+              <div
+                class="modalHead"
+                style="
+                  padding: 14px 16px;
+                  border-bottom: 1px solid var(--line);
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  gap: 10px;
+                "
+              >
+                <div>
+                  <div class="modalTitle" style="font-weight: 950">
+                    Submit & Sign
+                  </div>
+                  <div
+                    class="modalSub"
+                    style="color: var(--muted); font-size: 13px"
+                  >
+                    Use mouse or finger to sign inside the box, then click Save
+                    Signature.
+                  </div>
+                </div>
+                <button
+                  class="x"
+                  type="button"
+                  id="sigClose"
+                  aria-label="Close"
+                  style="
+                    border: none;
+                    background: transparent;
+                    font-size: 24px;
+                    cursor: pointer;
+                    line-height: 1;
+                  "
+                >
+                  ×
+                </button>
+              </div>
+              <div class="pad" style="padding: 16px">
+                <!-- Signature Canvas -->
+                <div
+                  style="
+                    border: 2px dashed #c7d2fe;
+                    border-radius: 14px;
+                    overflow: hidden;
+                    background: #fff;
+                    margin-bottom: 16px;
+                  "
+                >
+                  <canvas
+                    id="sigCanvas"
+                    width="700"
+                    height="260"
+                    style="
+                      width: 100%;
+                      height: 260px;
+                      display: block;
+                      touch-action: none;
+                      background: #fff;
+                    "
+                  ></canvas>
+                </div>
+
+                <!-- Buttons -->
+                <div
+                  style="
+                    display: flex;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                    justify-content: flex-end;
+                  "
+                >
+                  <button class="btn-custom" type="button" id="sigClear">
+                    Clear
+                  </button>
+                  <button class="btn-primary-custom" type="button" id="sigSave">
+                    Submit
+                  </button>
+                </div>
+
+                <!-- Message area -->
+                <div
+                  id="sigMsg"
+                  class="msg hidden"
+                  style="display: none; margin-top: 12px"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 6 Form (Billing & Partner Selection)  -->
+          <div id="stage6Form" style="display: none">
+            <div
+              class="border rounded-4 p-4"
+              style="border: 1px solid var(--line); border-radius: 18px"
+            >
+              <div
+                class="grid2"
+                style="
+                  display: grid;
+                  grid-template-columns: 1.25fr 0.75fr;
+                  gap: 14px;
+                  align-items: start;
+                "
+              >
+                <!-- LEFT COLUMN - Billing Selection -->
+                <div
+                  class="card"
+                  style="
+                    padding: 14px;
+                    border-radius: 18px;
+                    background: #fff;
+                    border: 1px solid var(--line);
+                    box-shadow: var(--shadow2);
+                  "
+                >
+                  <div
+                    style="
+                      font-weight: 950;
+                      color: #0b1f4b;
+                      font-size: 18px;
+                      margin-bottom: 6px;
+                    "
+                  >
+                    Billing Selection
+                  </div>
+                  <div
+                    style="
+                      color: #5b6b86;
+                      margin-top: 6px;
+                      font-weight: 800;
+                      font-size: 13px;
+                      margin-bottom: 12px;
+                    "
+                  >
+                    Amounts are auto-filled from <b>Admin Pricing</b>. Total
+                    must be at least <b>₹50,000</b>.
+                  </div>
+
+                  <!-- Billing Table -->
+                  <div
+                    style="
+                      margin-top: 12px;
+                      overflow: auto;
+                      max-height: 400px;
+                      overflow-y: auto;
+                    "
+                  >
+                    <table
+                      class="table"
+                      style="width: 100%; border-collapse: collapse; margin: 0"
+                    >
+                      <thead
+                        style="
+                          position: sticky;
+                          top: 0;
+                          background: #f7f9ff;
+                          z-index: 5;
+                        "
+                      >
+                        <tr>
+                          <th
+                            style="
+                              border: 1px solid #e6ecff;
+                              padding: 10px;
+                              text-align: left;
+                              background: #f7f9ff;
+                            "
+                          >
+                            Type
+                          </th>
+                          <th
+                            style="
+                              border: 1px solid #e6ecff;
+                              padding: 10px;
+                              text-align: left;
+                              background: #f7f9ff;
+                            "
+                          >
+                            Name
+                          </th>
+                          <th
+                            style="
+                              border: 1px solid #e6ecff;
+                              padding: 10px;
+                              text-align: left;
+                              background: #f7f9ff;
+                            "
+                          >
+                            Amount (₹)
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody id="billingRows">
+                        <!-- Insurance: Aditya Birla Health Insurance -->
+                        <tr>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Insurance
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Aditya Birla Health Insurance
+                          </td>
+                          <td
+                            style="
+                              border: 1px solid #e6ecff;
+                              padding: 10px;
+                              width: 180px;
+                            "
+                          >
+                            <input
+                              type="text"
+                              class="moneyInp"
+                              readonly
+                              inputmode="none"
+                              value="25000"
+                              style="
+                                width: 100%;
+                                padding: 10px 12px;
+                                border-radius: 12px;
+                                border: 1px solid #e6ecff;
+                                background: #f3f4f6;
+                                cursor: not-allowed;
+                                pointer-events: none;
+                              "
+                            />
+                          </td>
+                        </tr>
+                        <!-- Insurance: Tata AIG General Insurance Co -->
+                        <tr>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Insurance
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Tata AIG General Insurance Co
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            <input
+                              type="text"
+                              class="moneyInp"
+                              readonly
+                              inputmode="none"
+                              value="25000"
+                              style="
+                                width: 100%;
+                                padding: 10px 12px;
+                                border-radius: 12px;
+                                border: 1px solid #e6ecff;
+                                background: #f3f4f6;
+                                cursor: not-allowed;
+                                pointer-events: none;
+                              "
+                            />
+                          </td>
+                        </tr>
+                        <!-- Insurance: IFFCO Tokio General Insurance Co -->
+                        <tr>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Insurance
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            IFFCO Tokio General Insurance Co
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            <input
+                              type="text"
+                              class="moneyInp"
+                              readonly
+                              inputmode="none"
+                              value="15000"
+                              style="
+                                width: 100%;
+                                padding: 10px 12px;
+                                border-radius: 12px;
+                                border: 1px solid #e6ecff;
+                                background: #f3f4f6;
+                                cursor: not-allowed;
+                                pointer-events: none;
+                              "
+                            />
+                          </td>
+                        </tr>
+                        <!-- Insurance: Magma HDI General Insurance Co -->
+                        <tr>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Insurance
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Magma HDI General Insurance Co
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            <input
+                              type="text"
+                              class="moneyInp"
+                              readonly
+                              inputmode="none"
+                              value="15000"
+                              style="
+                                width: 100%;
+                                padding: 10px 12px;
+                                border-radius: 12px;
+                                border: 1px solid #e6ecff;
+                                background: #f3f4f6;
+                                cursor: not-allowed;
+                                pointer-events: none;
+                              "
+                            />
+                          </td>
+                        </tr>
+                        <!-- Insurance: Reliance General Insurance Co -->
+                        <tr>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Insurance
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Reliance General Insurance Co
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            <input
+                              type="text"
+                              class="moneyInp"
+                              readonly
+                              inputmode="none"
+                              value="15000"
+                              style="
+                                width: 100%;
+                                padding: 10px 12px;
+                                border-radius: 12px;
+                                border: 1px solid #e6ecff;
+                                background: #f3f4f6;
+                                cursor: not-allowed;
+                                pointer-events: none;
+                              "
+                            />
+                          </td>
+                        </tr>
+                        <!-- Insurance: SBI General Insurance Co -->
+                        <tr>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Insurance
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            SBI General Insurance Co
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            <input
+                              type="text"
+                              class="moneyInp"
+                              readonly
+                              inputmode="none"
+                              value="25000"
+                              style="
+                                width: 100%;
+                                padding: 10px 12px;
+                                border-radius: 12px;
+                                border: 1px solid #e6ecff;
+                                background: #f3f4f6;
+                                cursor: not-allowed;
+                                pointer-events: none;
+                              "
+                            />
+                          </td>
+                        </tr>
+                        <!-- Insurance: Universal Sompo General Insurance Co -->
+                        <tr>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Insurance
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Universal Sompo General Insurance Co
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            <input
+                              type="text"
+                              class="moneyInp"
+                              readonly
+                              inputmode="none"
+                              value="25000"
+                              style="
+                                width: 100%;
+                                padding: 10px 12px;
+                                border-radius: 12px;
+                                border: 1px solid #e6ecff;
+                                background: #f3f4f6;
+                                cursor: not-allowed;
+                                pointer-events: none;
+                              "
+                            />
+                          </td>
+                        </tr>
+                        <!-- TPA: East West Assist Insurance TPA -->
+                        <tr>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            TPA
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            East West Assist Insurance TPA
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            <input
+                              type="text"
+                              class="moneyInp"
+                              readonly
+                              inputmode="none"
+                              value="10000"
+                              style="
+                                width: 100%;
+                                padding: 10px 12px;
+                                border-radius: 12px;
+                                border: 1px solid #e6ecff;
+                                background: #f3f4f6;
+                                cursor: not-allowed;
+                                pointer-events: none;
+                              "
+                            />
+                          </td>
+                        </tr>
+                        <!-- TPA: Medi Assist Insurance TPA -->
+                        <tr>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            TPA
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Medi Assist Insurance TPA
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            <input
+                              type="text"
+                              class="moneyInp"
+                              readonly
+                              inputmode="none"
+                              value="20000"
+                              style="
+                                width: 100%;
+                                padding: 10px 12px;
+                                border-radius: 12px;
+                                border: 1px solid #e6ecff;
+                                background: #f3f4f6;
+                                cursor: not-allowed;
+                                pointer-events: none;
+                              "
+                            />
+                          </td>
+                        </tr>
+                        <!-- TPA: Heritage Health Insurance TPA -->
+                        <tr>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            TPA
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Heritage Health Insurance TPA
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            <input
+                              type="text"
+                              class="moneyInp"
+                              readonly
+                              inputmode="none"
+                              value="10000"
+                              style="
+                                width: 100%;
+                                padding: 10px 12px;
+                                border-radius: 12px;
+                                border: 1px solid #e6ecff;
+                                background: #f3f4f6;
+                                cursor: not-allowed;
+                                pointer-events: none;
+                              "
+                            />
+                          </td>
+                        </tr>
+                        <!-- TPA: Raksha Health Insurance TPA -->
+                        <tr>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            TPA
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            Raksha Health Insurance TPA
+                          </td>
+                          <td style="border: 1px solid #e6ecff; padding: 10px">
+                            <input
+                              type="text"
+                              class="moneyInp"
+                              readonly
+                              inputmode="none"
+                              value="10000"
+                              style="
+                                width: 100%;
+                                padding: 10px 12px;
+                                border-radius: 12px;
+                                border: 1px solid #e6ecff;
+                                background: #f3f4f6;
+                                cursor: not-allowed;
+                                pointer-events: none;
+                              "
+                            />
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Current Total Badge -->
+                  <div
+                    class="badge"
+                    id="billTotalBadge"
+                    style="
+                      margin-top: 12px;
+                      background: rgba(29, 78, 216, 0.08);
+                      border-color: rgba(29, 78, 216, 0.22);
+                      color: #123a8f;
+                      display: inline-flex;
+                      gap: 8px;
+                      width: fit-content;
+                      align-items: center;
+                      padding: 8px 10px;
+                      border-radius: 999px;
+                      border: 1px solid var(--line);
+                      font-weight: 900;
+                      font-size: 12px;
+                    "
+                  >
+                    Current Total:
+                    <b>₹<span id="billTotalVal">1,85,000</span></b>
+                  </div>
+
+                  <!-- Message Area -->
+                  <div
+                    id="billMsg"
+                    class="msg hidden"
+                    style="
+                      margin-top: 10px;
+                      display: none;
+                      padding: 10px 12px;
+                      border-radius: 12px;
+                      font-weight: 800;
+                      font-size: 13px;
+                    "
+                  ></div>
+
+                  <!-- Add more Insurance Company Section -->
+                  <div
+                    style="
+                      margin-top: 14px;
+                      border-top: 1px solid #e6ecff;
+                      padding-top: 14px;
+                    "
+                  >
+                    <div
+                      style="
+                        font-weight: 900;
+                        color: #13356e;
+                        margin-bottom: 8px;
+                      "
+                    >
+                      Add more Insurance Company (optional)
+                    </div>
+
+                    <!-- Insurance Checkbox Grid -->
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: 8px;
+                        max-height: 300px;
+                        overflow-y: auto;
+                        padding: 4px;
+                        border: 1px solid #e6ecff;
+                        border-radius: 12px;
+                        background: #fff;
+                        margin-bottom: 10px;
+                      "
+                      id="addInsWrap"
+                    >
+                      <!-- All Insurance Companies -->
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Care Health Insurance Ltd."
+                        />
+                        <span style="font-size: 13px"
+                          >Care Health Insurance Ltd.</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="ManipalCigna Health Insurance Co."
+                        />
+                        <span style="font-size: 13px"
+                          >ManipalCigna Health Insurance Co.</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Niva Bupa Health Insurance"
+                        />
+                        <span style="font-size: 13px"
+                          >Niva Bupa Health Insurance</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Star Health and Allied Insurance"
+                        />
+                        <span style="font-size: 13px"
+                          >Star Health and Allied Insurance</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="HDFC ERGO Health Insurance"
+                        />
+                        <span style="font-size: 13px"
+                          >HDFC ERGO Health Insurance</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="National Insurance Company Ltd."
+                        />
+                        <span style="font-size: 13px"
+                          >National Insurance Company Ltd.</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="The New India Assurance Company Ltd."
+                        />
+                        <span style="font-size: 13px"
+                          >The New India Assurance</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="The Oriental Insurance Company Ltd."
+                        />
+                        <span style="font-size: 13px"
+                          >The Oriental Insurance</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="United India Insurance Company Ltd."
+                        />
+                        <span style="font-size: 13px"
+                          >United India Insurance</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Acko General Insurance Ltd."
+                        />
+                        <span style="font-size: 13px"
+                          >Acko General Insurance</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Bajaj General Insurance Co. Ltd."
+                        />
+                        <span style="font-size: 13px"
+                          >Bajaj General Insurance</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Cholamandalam MS General Insurance"
+                        />
+                        <span style="font-size: 13px">Cholamandalam MS</span>
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Go Digit General Insurance"
+                        />
+                        <span style="font-size: 13px"
+                          >Go Digit General Insurance</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="ICICI Lombard General Insurance Co"
+                        />
+                        <span style="font-size: 13px">ICICI Lombard</span>
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="IFFCO Tokio General Insurance Co"
+                        />
+                        <span style="font-size: 13px">IFFCO Tokio</span>
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Kotak Mahindra General Insurance Co"
+                        />
+                        <span style="font-size: 13px">Kotak Mahindra</span>
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Magma HDI General Insurance Co"
+                        />
+                        <span style="font-size: 13px">Magma HDI</span>
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Navi General Insurance Ltd"
+                        />
+                        <span style="font-size: 13px"
+                          >Navi General Insurance</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Reliance General Insurance Co"
+                        />
+                        <span style="font-size: 13px">Reliance General</span>
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Royal Sundaram General Insurance Co"
+                        />
+                        <span style="font-size: 13px">Royal Sundaram</span>
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="SBI General Insurance Co"
+                        />
+                        <span style="font-size: 13px"
+                          >SBI General Insurance</span
+                        >
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          border-bottom: 1px solid #f0f4ff;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Shriram General Insurance Co"
+                        />
+                        <span style="font-size: 13px">Shriram General</span>
+                      </label>
+                      <label
+                        style="
+                          display: flex;
+                          gap: 8px;
+                          align-items: center;
+                          padding: 8px 10px;
+                          cursor: pointer;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          class="ins-checkbox"
+                          data-add-ins="Universal Sompo General Insurance Co"
+                        />
+                        <span style="font-size: 13px">Universal Sompo</span>
+                      </label>
+                    </div>
+
+                    <!-- Tip text -->
+                    <div
+                      style="
+                        color: #6b7280;
+                        font-size: 12px;
+                        margin-top: 8px;
+                        margin-bottom: 8px;
+                        font-style: italic;
+                      "
+                    >
+                      Tip: use search in Stage 4 to select any remaining
+                      companies.
+                    </div>
+
+                    <!-- Add Selected Insurance Button -->
+                    <button
+                      class="btn"
+                      type="button"
+                      id="btnAddIns"
+                      style="
+                        margin-top: 8px;
+                        border: 1px solid var(--line);
+                        background: #fff;
+                        border-radius: 12px;
+                        padding: 11px 14px;
+                        font-weight: 900;
+                        width: 100%;
+                        cursor: pointer;
+                      "
+                    >
+                      Add Selected Insurance
+                    </button>
+                  </div>
+
+                  <!-- Proceed to Payment Button -->
+                  <div
+                    class="btnrow"
+                    style="
+                      display: flex;
+                      gap: 10px;
+                      align-items: center;
+                      margin-top: 16px;
+                      flex-wrap: wrap;
+                      justify-content: flex-end;
+                    "
+                  >
+                    <button
+                      class="btn primary"
+                      type="button"
+                      id="btnProceedPay"
+                      style="
+                        background: linear-gradient(
+                          135deg,
+                          var(--blue) 0%,
+                          var(--blue2) 100%
+                        );
+                        color: #fff;
+                        border: none;
+                        border-radius: 12px;
+                        padding: 11px 14px;
+                        font-weight: 900;
+                        cursor: pointer;
+                      "
+                    >
+                      Proceed to Payment
+                    </button>
+                  </div>
+                </div>
+
+                <!-- RIGHT COLUMN - TPA Selection -->
+                <div
+                  class="card"
+                  style="
+                    padding: 14px;
+                    border-radius: 18px;
+                    background: #fff;
+                    border: 1px solid var(--line);
+                    box-shadow: var(--shadow2);
+                  "
+                >
+                  <div
+                    style="
+                      font-weight: 950;
+                      color: #0b1f4b;
+                      font-size: 18px;
+                      margin-bottom: 6px;
+                    "
+                  >
+                    TPA Selection
+                  </div>
+                  <div
+                    style="
+                      color: #5b6b86;
+                      margin-top: 6px;
+                      font-weight: 800;
+                      font-size: 13px;
+                      margin-bottom: 12px;
+                    "
+                  >
+                    Select / deselect TPAs. Prices come from
+                    <b>Admin Pricing</b>.
+                  </div>
+
+                  <!-- TPA Checkbox List - All TPAs matching the image -->
+                  <div
+                    style="
+                      margin-top: 12px;
+                      max-height: 500px;
+                      overflow-y: auto;
+                      border: 1px solid #e6ecff;
+                      border-radius: 14px;
+                      padding: 10px;
+                      background: #fff;
+                    "
+                    id="tpaPickWrap"
+                  >
+                    <!-- MDIndia Healthcare Insurance TPA -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        margin-bottom: 8px;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="MDIndia Healthcare Insurance TPA"
+                        data-tpa-price="10000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          MDIndia Healthcare Insurance TPA
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹10,000
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Family Health Plan (FHPL) -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        margin-bottom: 8px;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="Family Health Plan (FHPL)"
+                        data-tpa-price="20000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          Family Health Plan (FHPL)
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹20,000
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Vidal Health Insurance TPA -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        margin-bottom: 8px;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="Vidal Health Insurance TPA"
+                        data-tpa-price="10000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          Vidal Health Insurance TPA
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹10,000
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Paramount Health Services & Insurance TPA -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        margin-bottom: 8px;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="Paramount Health Services & Insurance TPA"
+                        data-tpa-price="10000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          Paramount Health Services & Insurance TPA
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹10,000
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Health India TPA -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        margin-bottom: 8px;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="Health India TPA"
+                        data-tpa-price="10000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          Health India TPA
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹10,000
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Raksha Health Insurance TPA -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        margin-bottom: 8px;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="Raksha Health Insurance TPA"
+                        data-tpa-price="10000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          Raksha Health Insurance TPA
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹10,000
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- East West Assist Insurance TPA -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        margin-bottom: 8px;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="East West Assist Insurance TPA"
+                        data-tpa-price="10000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          East West Assist Insurance TPA
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹10,000
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Medi Assist Insurance TPA -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        margin-bottom: 8px;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="Medi Assist Insurance TPA"
+                        data-tpa-price="20000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          Medi Assist Insurance TPA
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹20,000
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Heritage Health Insurance TPA -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        margin-bottom: 8px;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="Heritage Health Insurance TPA"
+                        data-tpa-price="10000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          Heritage Health Insurance TPA
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹10,000
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Good Health Insurance TPA -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        margin-bottom: 8px;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="Good Health Insurance TPA"
+                        data-tpa-price="10000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          Good Health Insurance TPA
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹10,000
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Park Mediclaim TPA -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        margin-bottom: 8px;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="Park Mediclaim TPA"
+                        data-tpa-price="10000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          Park Mediclaim TPA
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹10,000
+                        </div>
+                      </div>
+                    </label>
+
+                    <!-- Medsave Health Insurance TPA -->
+                    <label
+                      style="
+                        display: flex;
+                        gap: 10px;
+                        align-items: center;
+                        padding: 10px;
+                        border-radius: 12px;
+                        border: 1px solid #e6ecff;
+                        background: #fff;
+                        cursor: pointer;
+                      "
+                    >
+                      <input
+                        type="checkbox"
+                        class="tpa-checkbox"
+                        data-tpa-pick="Medsave Health Insurance TPA"
+                        data-tpa-price="10000"
+                        style="transform: translateY(0); cursor: pointer"
+                      />
+                      <div style="flex: 1">
+                        <div style="font-weight: 850; color: #0b1f4b">
+                          Medsave Health Insurance TPA
+                        </div>
+                        <div
+                          style="
+                            color: #6b7280;
+                            font-size: 12px;
+                            margin-top: 2px;
+                          "
+                        >
+                          Price: ₹10,000
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div
+                    class="sub"
+                    style="
+                      margin-top: 12px;
+                      color: var(--muted);
+                      font-weight: 800;
+                      font-size: 12px;
+                    "
+                  >
+                    Tip: Total must be <b>₹50,000</b> or more to continue.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Stage 6 Form (Billing & Partner Selection) -->
+
+          <div id="stage7Form" style="display: none">
+            <div class="border rounded-4 p-4 text-center">
+              <h4 class="fw-bold text-success">✅ Thank You</h4>
+              <p>
+                Application Applied. Wait for 30 working days for final letter.
+              </p>
+              <p class="fw-bold">Paid Amount: ₹60,000</p>
+              <button class="btn-custom">View Signed Agreement</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BOTTOM BAR ==================== -->
+    <div class="bottom-bar">
+      <div class="container-custom d-flex gap-2 justify-content-end">
+        <button class="btn-custom">Back</button>
+        <button class="btn-custom">Save</button>
+        <button class="btn-primary-custom px-4" disabled>
+          Save & Continue
+        </button>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="billing.js"></script>
+    <script src="stage1.js"></script>
+    <script src="stage2.js"></script>
+    <script src="stage3.js"></script>
+    <script src="stage4.js"></script>
+    <script src="stage5.js"></script>
+    <script src="stage6.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
